@@ -1,4 +1,3 @@
-Python
 import os
 import time
 import urllib.parse
@@ -111,36 +110,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-Archivo 2: .github/workflows/radar.yml
-
-YAML
-name: Radar Compra Agil
-
-on:
-  schedule:
-    # Ejecuta cada 1 hora entre 08:00 y 21:00 hora Chile (11:00 a 00:00 UTC)
-    - cron: "0 11-23,0 * * *"
-  workflow_dispatch:
-
-jobs:
-  rastrear:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
-
-      - name: Configurar Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
-      - name: Instalar dependencias y Chromium
-        run: |
-          pip install requests playwright
-          playwright install chromium --with-deps
-
-      - name: Ejecutar rastreador
-        env:
-          APPS_SCRIPT_URL: ${{ secrets.APPS_SCRIPT_URL }}
-          API_SECRET: ${{ secrets.API_SECRET }}
-        run: python scraper.py
